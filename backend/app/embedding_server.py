@@ -36,31 +36,31 @@ def create_embedding_app(model_path: Path, model_name: str, *, device='cuda',
     @asynccontextmanager
     async def lifespan(app):
         log = logging.getLogger("uvicorn.error")
-        log.info("正在导入 PyTorch 和 Transformers，目标设备为 %s", device)
+        log.info("Importing PyTorch and Transformers (target device: %s)", device)
         import torch
         from transformers import AutoModel, AutoTokenizer
 
         if device == 'cuda' and not torch.cuda.is_available():
             raise RuntimeError('CUDA is unavailable for the embedding service')
         torch.set_num_threads(8)
-        log.info("正在读取分词器：%s", model_path)
+        log.info("Loading tokenizer from %s", model_path)
         app.state.tokenizer = AutoTokenizer.from_pretrained(
             model_path, local_files_only=True, padding_side='left')
-        log.info("正在读取 %s 的本地权重", model_name)
+        log.info("Loading local weights for %s", model_name)
         model = AutoModel.from_pretrained(
             model_path, local_files_only=True, use_safetensors=True,
             torch_dtype=torch.bfloat16 if device == 'cuda' else torch.float32,
             attn_implementation='sdpa')
-        log.info("正在将模型放到 %s", device)
+        log.info("Moving model to %s", device)
         app.state.model = model.to(device).eval()
         del model
-        log.info("正在读取模型文件，计算检索缓存使用的 SHA-256 版本号")
+        log.info("Computing the SHA-256 hash of the model files for the retrieval cache")
         app.state.identity = {
             'model': model_name, 'revision': model_revision(model_path, max_length, device),
             'dimensions': app.state.model.config.hidden_size, 'max_length': max_length,
         }
         app.state.lock = threading.Lock()
-        log.info("%s 加载完成，向量维数为 %s", model_name, app.state.identity['dimensions'])
+        log.info("Loaded %s with %s-dimensional embeddings", model_name, app.state.identity['dimensions'])
         yield
         del app.state.model
         if device == 'cuda':

@@ -74,17 +74,17 @@ def create_model_app(model_path: Path, model_name: str) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         log = logging.getLogger("uvicorn.error")
-        log.info("正在导入 PyTorch 和 Transformers")
+        log.info("Importing PyTorch and Transformers")
         import torch
         from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
-        log.info("正在检查 CUDA")
+        log.info("Checking CUDA availability")
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA is unavailable for the student model")
         torch.set_num_threads(8)
-        log.info("正在读取分词器：%s", model_path)
+        log.info("Loading tokenizer from %s", model_path)
         app.state.tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
-        log.info("正在读取 %s 的本地权重分片", model_name)
+        log.info("Loading local weight shards for %s", model_name)
         config = AutoConfig.from_pretrained(model_path, local_files_only=True)
         loader = AutoModelForCausalLM
         if config.model_type == "qwen3_5":
@@ -98,11 +98,11 @@ def create_model_app(model_path: Path, model_name: str) -> FastAPI:
         eos = model.generation_config.eos_token_id
         eos_ids = eos if isinstance(eos, list) else [eos]
         app.state.stop_tokens = sorted({token for token in [*eos_ids, app.state.tokenizer.eos_token_id] if token is not None})
-        log.info("开始将 %s 权重移到 GPU", model_name)
+        log.info("Moving %s weights to the GPU", model_name)
         app.state.model = model.to("cuda").eval()
         del model
         app.state.lock = threading.Lock()
-        log.info("%s 加载完成，GPU 为 %s", model_name, torch.cuda.get_device_name())
+        log.info("Loaded %s on %s", model_name, torch.cuda.get_device_name())
         yield
         del app.state.model
         torch.cuda.empty_cache()
