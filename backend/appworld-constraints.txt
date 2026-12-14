@@ -1,0 +1,5 @@
+# AppWorld 42b5bcf patches GenerateSchema.match_type using its 2.12 signature.
+# Pydantic 2.14 changes that private signature and prevents AppWorld importing.
+pydantic==2.12.5
+# SQLAlchemy 2.1 escapes SQLite memory URI paths that AppWorld compares literally.
+sqlalchemy==2.0.54

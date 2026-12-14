@@ -1,0 +1,9 @@
+.venv/
+.inference-venv/
+.appworld-venv/
+.mcpmark-venv/
+mcpmark.env
+.pytest_cache/
+*.egg-info/
+data/
+build/

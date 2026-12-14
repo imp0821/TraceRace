@@ -1,0 +1,13 @@
+{
+  "source_root": "../../data/sources/ToolSandbox",
+  "user": {
+    "base_url": "http://127.0.0.1:8001/v1",
+    "model": "Qwen3.5-4B",
+    "api_key": ""
+  },
+  "rapid_api_key": "",
+  "seed": 7,
+  "max_messages": 30,
+  "request_timeout_seconds": 60,
+  "run_timeout_seconds": 600
+}

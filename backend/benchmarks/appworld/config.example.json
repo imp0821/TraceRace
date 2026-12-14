@@ -1,0 +1,8 @@
+{
+  "source_root": "../../data/sources/appworld",
+  "base_task_id": "6bdbc26_1",
+  "apps": ["supervisor", "amazon", "file_system", "gmail", "phone", "simple_note", "splitwise", "spotify", "todoist", "venmo"],
+  "run_timeout_seconds": 600,
+  "request_timeout_seconds": 60,
+  "setup_timeout_seconds": 90
+}

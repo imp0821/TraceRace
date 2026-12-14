@@ -1,0 +1,90 @@
+/* The Skill tab contains the reusable skill library. */
+.workbench-library { grid-template-columns: minmax(0, 1fr); }
+.library-panel { min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
+.library-panel .panel-body { flex: 1 1 0; min-height: 0; padding: 8px 12px 12px; gap: 12px; }
+.library-panel .panel-title { white-space: normal; }
+.library-panel .empty-hint { display: block; }
+.library-panel .footnote { font-size: 12px; }
+.library-panel .trace-selections-body, .library-panel .skill-body { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.library-panel .trace-selections-body { display: block; }
+.library-panel .skill-body > * { flex-shrink: 0; }
+.library-panel .trace-step { padding: 12px; scroll-margin: 8px; }
+.library-panel .trace-step-head { flex-wrap: wrap; }
+.library-panel .trace-step-title { flex: 1; }
+.library-panel .trace-step-title strong { font-size: 14px; }
+.library-panel .selection-source-row { display: flex; align-items: center; gap: 7px; }
+.library-panel .selection-source-row > input, .library-panel .rec-head > input { flex-shrink: 0; accent-color: var(--c-primary); margin: 0; width: 15px; height: 15px; }
+.library-panel .selection-source-row .selection-source { flex: 1; min-width: 0; }
+.library-panel .selection-source { flex-wrap: wrap; }
+.library-panel .selection-source-kind { font-size: 10px; }
+.library-panel .trace-step-links { gap: 4px 12px; margin-top: 8px; }
+.library-panel .trace-step-open { margin-top: 0; }
+.step-recommendations { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--c-border); margin-top: 14px; padding-top: 12px; }
+.recommendation-heading { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.recommendation-heading h3 { color: var(--c-ink); font-size: 13px; margin: 0; }
+.recommendation-heading > span:not(.info-dot) { font-size: 11px; color: var(--c-text-soft); margin-left: auto; }
+.library-panel .rec-card { flex: 0 0 auto; min-height: 0; overflow: visible; padding: 10px; gap: 10px; justify-content: flex-start; }
+.library-panel .rec-head { flex-wrap: wrap; gap: 6px; }
+.library-panel .rec-name { font-size: 13px; min-width: 80px; overflow-wrap: anywhere; }
+.library-panel .rec-rank { width: 20px; height: 20px; font-size: 11px; }
+.library-panel .rec-scores { flex-wrap: wrap; gap: 4px; }
+.library-panel .rec-impact-inline { flex-wrap: wrap; }
+.library-panel .rec-actions { flex-wrap: wrap; }
+.library-panel .rec-actions .btn { flex: 1; font-size: 12px; }
+.library-panel .recommended-body > .pager { margin-top: 0; }
+
+/* The step picker stays above the one scrolling distillation detail region. */
+.library-panel .exp-body { display: flex; overflow: hidden; }
+.library-panel .step-navigation-body { display: flex; flex: 0 0 auto; gap: 8px; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0 0 8px; scrollbar-width: thin; }
+.library-panel .step-nav-item { flex: 0 0 166px; padding: 9px; gap: 7px; text-align: left; }
+.library-panel .step-nav-item > span:last-child { min-width: 0; }
+.library-panel .step-nav-item strong { font-size: 12px; }
+.library-panel .step-nav-item small { font-size: 11px; }
+.distillation-content { display: flex; flex-direction: column; flex: 1 1 0; gap: 12px; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; padding-right: 3px; scrollbar-width: thin; }
+.distillation-content > * { flex-shrink: 0; }
+.distillation-step-label { margin: 0; color: var(--c-ink); font-size: 13px; font-weight: 600; }
+.library-panel .exp-toolbar { align-items: flex-start; gap: 8px; }
+.library-panel .segmented { max-width: 100%; flex-wrap: wrap; }
+.library-panel .seg-btn { font-size: 12px; white-space: normal; }
+.library-panel .version-chips { flex-wrap: wrap; }
+.library-panel .distillation-context-body { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border: 1px solid var(--c-border); border-radius: 6px; background: #f8fbff; }
+.library-panel .distillation-context-body h3 { font-size: 13px; color: var(--c-ink); margin: 0 0 2px; }
+.library-panel .distillation-context-body h4 { margin: 5px 0 0; font-size: 11px; color: var(--c-text-soft); }
+.context-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+.distillation-context-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: baseline; gap: 8px; }
+.library-panel .distillation-context-row h4 { margin: 0; }
+.context-links { display: flex; flex-wrap: wrap; gap: 3px 10px; min-width: 0; }
+.library-panel .distillation-context-body .link-btn { font-size: 11px; overflow-wrap: anywhere; text-align: left; }
+.library-panel .distillation-context-body .footnote { margin: 0; font-size: 11px; overflow-wrap: anywhere; }
+.library-panel .distillation-context-body .btn { align-self: flex-start; font-size: 12px; margin-top: 4px; }
+.library-panel .exp-fused { padding: 12px; }
+.library-panel .exp-fused > h4 { font-size: 13px; }
+.library-panel .exp-items { gap: 10px; }
+.library-panel .exp-item { padding: 12px; }
+.library-panel .exp-item-head strong { font-size: 13px; }
+.library-panel .exp-text { display: block; overflow: visible; font-size: 13px; line-height: 1.6; }
+.library-panel .exp-code { display: block; overflow-x: auto; }
+.library-panel .exp-provenance { margin-top: 8px; }
+
+/* Skill selection and the selected skill's content share a single column. */
+.library-panel .skill-distill-hint { padding: 10px; gap: 5px; }
+.library-panel .skill-group-head { padding: 8px 3px; gap: 6px; flex-wrap: wrap; }
+.library-panel .skill-group-name { font-size: 13px; }
+.library-panel .skill-count { font-size: 11px; }
+.library-panel .skill-list { padding-left: 0; }
+.library-panel .skill-row { padding: 9px 7px; flex-wrap: wrap; gap: 7px; }
+.library-panel .skill-row-name { font-size: 13px; overflow-wrap: anywhere; }
+.library-panel .skill-row-name em { font-size: 12px; }
+.library-panel .skill-row .badge { font-size: 10px; margin-left: 0; }
+.library-panel .skill-row.is-selected { border-color: #9abfff; background: #f3f8ff; border-radius: 5px; }
+.skill-inline-details { border-top: 1px solid var(--c-border); padding-top: 12px; min-width: 0; scroll-margin: 12px; }
+.skill-inline-details > h3 { margin: 0 0 12px; color: var(--c-ink); font-size: 14px; overflow-wrap: anywhere; }
+.library-panel .skill-detail { min-width: 0; overflow-wrap: anywhere; }
+.library-panel .skill-detail-grid { gap: 10px; }
+.library-panel .skill-detail-grid .k { font-size: 11px; }
+.library-panel .skill-detail-grid .v, .library-panel .skill-applicability { font-size: 12px; }
+.library-panel .skill-detail h4 { font-size: 13px; margin: 16px 0 8px; }
+.library-panel .skill-sources { font-size: 12px; gap: 6px; padding-left: 16px; }
+.library-panel .skill-evidence-link { font-size: 12px; margin: 3px 6px 3px 0; text-align: left; }
+.skill-comparison-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+.skill-comparison-scroll .mini-table { min-width: 430px; }

@@ -1,0 +1,10 @@
+# Isolated state managers and MCP server processes; the full benchmark runner is not required.
+.
+requests>=2.32,<3
+python-dotenv>=1.1,<2
+psycopg2-binary>=2.9,<3
+notion-client==2.4.0
+playwright>=1.43,<2
+pgdumplib>=3.1,<4
+postgres-mcp==0.3.0
+numpy>=1.26,<3

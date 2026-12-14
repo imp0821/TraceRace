@@ -1,0 +1,147 @@
+{
+ "trace_id": "teacher__B__82e2fac_1__t0",
+ "task_id": "appworld/82e2fac_1",
+ "model": "gpt-6-luna",
+ "source": "AppWorld · teacher B",
+ "instruction": "What is the title of the most-liked song in my Spotify playlists.",
+ "steps": [
+  {
+   "step": 0,
+   "model": "I’ll check the Spotify API documentation to find how to access your playlists and their songs.",
+   "code": "print(apis.api_docs.show_api_descriptions(app_name=\"spotify\"))",
+   "api_calls": [
+    "api_docs.show_api_descriptions"
+   ],
+   "output": "[\n {\n  \"name\": \"show_account\",\n  \"description\": \"Show your account information. Unlike show_profile, this includes private information.\"\n },\n {\n  \"name\": \"signup\",\n  \"description\": \"Sign up to create account.\"\n },\n {\n  \"name\": \"delete_account\",\n  \"description\": \"Delete your account.\"\n },\n {\n  \"name\": \"update_account_name\",\n  \"description\": \"Update your first or last name in the account profile.\"\n },\n {\n  \"name\": \"login\",\n  \"description\": \"Login to your account.\"\n },\n {\n  \"name\": \"logout\",\n  \"description\": \"Logout from your account.\"\n },\n {\n  \"name\": \"send_verification_code\",\n  \"description\": \" …"
+  },
+  {
+   "step": 1,
+   "model": "I’ll authenticate to your Spotify account, then inspect your playlist tracks and compare their like counts.",
+   "code": "print(apis.api_docs.show_api_doc(app_name=\"spotify\", api_name=\"login\"))",
+   "api_calls": [
+    "api_docs.show_api_doc"
+   ],
+   "output": "{\n \"app_name\": \"spotify\",\n \"api_name\": \"login\",\n \"path\": \"/auth/token\",\n \"method\": \"POST\",\n \"description\": \"Login to your account.\",\n \"parameters\": [\n  {\n   \"name\": \"username\",\n   \"type\": \"string\",\n   \"required\": true,\n   \"description\": \"Your account email.\",\n   \"default\": null,\n   \"constraints\": []\n  },\n  {\n   \"name\": \"password\",\n   \"type\": \"string\",\n   \"required\": true,\n   \"description\": \"Your account password.\",\n   \"default\": null,\n   \"constraints\": []\n  }\n ],\n \"response_schemas\": {\n  \"success\": {\n   \"access_token\": \"<redacted>\",\n   \"token_type\": \"string\"\n  },\n  \"failure\": {\n   \"message\": \" …"
+  },
+  {
+   "step": 2,
+   "model": "I’ll look up the supervisor API documentation for retrieving your Spotify account password.",
+   "code": "print(apis.api_docs.show_api_doc(app_name=\"supervisor\", api_name=\"show_account_passwords\"))",
+   "api_calls": [
+    "api_docs.show_api_doc"
+   ],
+   "output": "{\n \"app_name\": \"supervisor\",\n \"api_name\": \"show_account_passwords\",\n \"path\": \"/account_passwords\",\n \"method\": \"GET\",\n \"description\": \"Show your supervisor's app account passwords.\",\n \"parameters\": [],\n \"response_schemas\": {\n  \"success\": [\n   {\n    \"account_name\": \"string\",\n    \"password\": \"<redacted>\"\n   }\n  ],\n  \"failure\": {\n   \"message\": \"string\"\n  }\n }\n}\n"
+  },
+  {
+   "step": 3,
+   "model": "I’ll retrieve the Spotify credential through the supervisor account tool and use it only to sign in.\nPlease share the result of the login call so I can continue by checking the playlist and song APIs.",
+   "code": "passwords = apis.supervisor.show_account_passwords()\nspotify_password = next(item[\"password\"] for item in passwords if item[\"account_name\"] == \"spotify\")\nlogin_result = apis.spotify.login(username=\"<email>\", password=spotify_password)\nprint(login_result)",
+   "api_calls": [
+    "supervisor.show_account_passwords",
+    "spotify.login"
+   ],
+   "output": "{\n \"access_token\": \"<redacted>\",\n \"token_type\": \"Bearer\"\n}\n"
+  },
+  {
+   "step": 4,
+   "model": "I’ll check the playlist library and playlist-detail API specifications so I can retrieve all your playlists and their tracks.",
+   "code": "print(apis.api_docs.show_api_doc(app_name=\"spotify\", api_name=\"show_playlist_library\"))\nprint(apis.api_docs.show_api_doc(app_name=\"spotify\", api_name=\"show_playlist\"))",
+   "api_calls": [
+    "api_docs.show_api_doc",
+    "api_docs.show_api_doc"
+   ],
+   "output": "{\n \"app_name\": \"spotify\",\n \"api_name\": \"show_playlist_library\",\n \"path\": \"/library/playlists\",\n \"method\": \"GET\",\n \"description\": \"Get a list of playlists in the user's playlist library.\",\n \"parameters\": [\n  {\n   \"name\": \"access_token\",\n   \"type\": \"string\",\n   \"required\": true,\n   \"description\": \"Access token obtained from spotify app login.\",\n   \"default\": null,\n   \"constraints\": []\n  },\n  {\n   \"name\": \"is_public\",\n   \"type\": \"boolean\",\n   \"required\": false,\n   \"description\": \"Whether to show public playlists or private playlists.\",\n   \"default\": null,\n   \"constraints\": []\n  },\n  {\n   \"name\": …"
+  },
+  {
+   "step": 5,
+   "model": "The playlist details include their songs. I’ll check which song API exposes each song’s like count.",
+   "code": "print(apis.api_docs.show_api_doc(app_name=\"spotify\", api_name=\"show_song\"))\nprint(apis.api_docs.show_api_doc(app_name=\"spotify\", api_name=\"show_song_privates\"))",
+   "api_calls": [
+    "api_docs.show_api_doc",
+    "api_docs.show_api_doc"
+   ],
+   "output": "{\n \"app_name\": \"spotify\",\n \"api_name\": \"show_song\",\n \"path\": \"/songs/{song_id}\",\n \"method\": \"GET\",\n \"description\": \"Get details of a specific song.\",\n \"parameters\": [\n  {\n   \"name\": \"song_id\",\n   \"type\": \"integer\",\n   \"required\": true,\n   \"description\": \"The song id to retrieve.\",\n   \"default\": null,\n   \"constraints\": []\n  }\n ],\n \"response_schemas\": {\n  \"success\": {\n   \"song_id\": 1,\n   \"title\": \"string\",\n   \"album_id\": 1,\n   \"album_title\": \"string\",\n   \"duration\": 1,\n   \"artists\": [\n    {\n     \"id\": 1,\n     \"name\": \"string\"\n    }\n   ],\n   \"release_date\": \"2019-01-01T00:00:00\",\n   \"genre\": \"str …"
+  },
+  {
+   "step": 6,
+   "model": "I’ll retrieve every playlist, collect its song IDs, and compare the songs’ like counts to find the most-liked one.",
+   "code": "access_token = login_result[\"access_token\"]\nplaylists = []\npage_index = 0\nwhile True:\n    page = apis.spotify.show_playlist_library(\n        access_token=access_token, page_index=page_index, page_limit=20\n    )\n    if not page:\n        break\n    playlists.extend(page)\n    page_index += 1\n\nsong_ids = {song_id for playlist in playlists for song_id in playlist.get(\"song_ids\", [])}\nsongs = [apis.spotify.show_song(song_id=song_id) for song_id in song_ids]\nmost_liked_song = max(songs, key=lambda song: song.get(\"like_count\", 0))\nprint({\"title\": most_liked_song[\"title\"], \"like_count\": most_liked_song.get(\"like_count\", 0)})",
+   "api_calls": [
+    "spotify.show_playlist_library",
+    "spotify.show_playlist_library",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song",
+    "spotify.show_song"
+   ],
+   "output": "{\"title\": \"A Love That Never Was\", \"like_count\": 18}\n"
+  },
+  {
+   "step": 7,
+   "model": "The most-liked song in your Spotify playlists is **“A Love That Never Was”**, with 18 likes. I’ll mark the task complete.",
+   "code": "apis.supervisor.complete_task(answer=\"A Love That Never Was\")",
+   "api_calls": [
+    "supervisor.complete_task"
+   ],
+   "output": "Execution successful."
+  }
+ ],
+ "evaluation": {
+  "passed": true,
+  "tests": 2,
+  "failed": []
+ }
+}

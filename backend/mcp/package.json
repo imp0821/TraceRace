@@ -1,0 +1,9 @@
+{
+  "name": "tracerace-filesystem-tools",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "2025.12.18",
+    "@notionhq/notion-mcp-server": "1.9.1",
+    "@playwright/mcp": "0.0.68"
+  }
+}

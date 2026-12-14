@@ -1,0 +1,104 @@
+/* TraceRace unified design tokens — crisp cool-white surfaces with vibrant
+   azure, emerald, violet, amber, and coral accents. */
+
+:root {
+  /* Brand & text */
+  --c-primary: #2577f5;
+  --c-primary-600: #1b69e6;
+  --c-primary-soft: #3b8bff;
+  --c-ink: #132248;          /* panel titles, strong text */
+  --c-ink-2: #1e3366;
+  --c-text: #334155;         /* body text */
+  --c-text-soft: #64748b;
+  --c-text-muted: #7c8ca3;
+  --c-text-faint: #94a3b8;
+
+  /* Surfaces */
+  --c-canvas: #f3f5f9;
+  --c-panel: #ffffff;
+  --c-panel-alt: #f8fafd;
+  --c-soft: #eef5ff;
+  --c-soft-2: #f4f7fc;
+  --c-card: #ffffff;
+  --c-chip: #f1f6ff;
+  --c-tile: #e6f0ff;
+  --c-tile-border: #bdd6ff;
+  --c-icon-tile: #e8f1ff;
+
+  /* Lines & borders */
+  --c-border: #dbe4f2;
+  --c-border-soft: #e6edf7;
+  --c-border-input: #cbd8ec;
+  --c-divider: #e3ebf6;
+
+  /* Unified 4-stage & status semantics */
+  --c-running: #2d82ff;
+  --c-running-soft: #e8f2ff;
+  --c-accepted: #19a96e;
+  --c-accepted-deep: #065f46;
+  --c-accepted-grad-a: #1db476;
+  --c-accepted-grad-b: #10945f;
+  --c-accepted-soft: #e5f8ef;
+  --c-accepted-text: #065f46;
+  --c-pending: #94a3b8;
+  --c-pending-soft: #f1f5f9;
+  --c-replayed: #eb8b17;
+  --c-replayed-soft: #fff4db;
+  --c-repaired: #7e4ef2;
+  --c-repaired-soft: #f1ebff;
+  --c-rejected: #e5484d;
+  --c-rejected-soft: #fee2e2;
+  --c-rejected-text: #b91c1c;
+
+  /* Gantt bars */
+  --c-bar-exec-a: #1db476;
+  --c-bar-exec-b: #10945f;
+  --c-bar-exec-border: #0f8a57;
+  --c-bar-exec-text: #ffffff;
+  --c-bar-exp-a: #8758f7;
+  --c-bar-exp-b: #6d3de8;
+  --c-bar-exp-border: #6535dc;
+  --c-bar-exp-text: #ffffff;
+  --c-bar-done-a: #19a96e;
+  --c-bar-done-b: #10945f;
+  --c-bar-done-border: #0f8a57;
+  --c-bar-done-text: #ffffff;
+  --c-bar-plan: #2d82ff;
+  --c-bar-plan-border: #1b69e6;
+  --c-now: #2577f5;
+
+  /* Diff */
+  --c-diff-add: #0b7a57;
+  --c-diff-add-bg: #e9fbf2;
+  --c-diff-del: #c42d48;
+  --c-diff-del-bg: #fff0f3;
+
+  /* Accents */
+  --c-orange: #eb8b17;
+  --c-purple: #7e4ef2;
+  --c-green-dot: #19a96e;
+
+  --grad-button: linear-gradient(135deg, #2d82ff, #1b69e6);
+  --grad-avatar: linear-gradient(135deg, #3b8bff, #1b69e6);
+  --grad-green: linear-gradient(135deg, #1db476, #10945f);
+
+  /* Typography */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-title: 18px;
+  --fs-subtitle: 16px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 13px;
+  --fs-panel-icon: 17px;
+
+  /* Geometry */
+  --radius-panel: 10px;
+  --radius-card: 7px;
+  --radius-chip: 11px;
+  --radius-input: 6px;
+  --row-gap: 10px;
+  --col-gap: 11px;
+  --pad-panel: 12px;
+}

@@ -1,0 +1,177 @@
+/* TraceRace workbench layout: four columns 318/386/582/324 (from the
+   baseline SVG), C column as the visual center. */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--c-text);
+  background: var(--c-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { min-height: 100vh; }
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-width: 0;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px; flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--c-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.topbar-brand { display: flex; align-items: center; gap: 7px; }
+.brand-name { font-size: 20px; font-weight: 700; color: var(--c-ink); letter-spacing: -0.2px; }
+.brand-sub { font-size: 14px; color: #566aab; white-space: nowrap; }
+
+.topbar-nav { display: flex; gap: 2px; margin-left: 8px; }
+.nav-link {
+  font-size: 16px; color: #4d5f9e; text-decoration: none;
+  padding: 4px 9px; border-radius: 5px;
+}
+.nav-link:hover { background: var(--c-chip); }
+.nav-link.is-active { color: var(--c-primary); font-weight: 700; box-shadow: inset 0 -2px 0 var(--c-primary); }
+
+.topbar-center { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 14px; padding: 3px 9px; border-radius: 6px;
+  border: 1px solid #e6eefc; background: #fff; color: #233882; white-space: nowrap;
+}
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c-green-dot); }
+.pill-running .dot { background: var(--c-running); animation: pulse 1.2s infinite; }
+.pill-running { color: var(--c-primary); }
+.pill-accepted .dot { background: var(--c-accepted); }
+.pill-rejected .dot { background: var(--c-rejected); }
+.pill-plain { color: #4d5f9e; }
+
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+.topbar-right { display: flex; align-items: center; gap: 9px; }
+
+.playback { display: flex; gap: 4px; align-items: center; }
+.btn-playback { width: auto; min-width: 36px; height: 36px; padding: 0 9px; font-size: 14px; }
+.btn-playback.is-active { background: var(--c-tile); color: var(--c-primary); border-color: var(--c-primary); }
+
+.avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--grad-avatar); color: #fff; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.topbar-user { font-size: 16px; color: #233882; }
+
+.history-banner {
+  display: flex; align-items: center; gap: 9px;
+  background: #fff8ec; border-bottom: 1px solid #ffe3ad;
+  color: #7a5200; font-size: 16px; padding: 5px 14px;
+  position: sticky; top: 64px; z-index: 39;
+}
+.history-banner .btn { margin-left: auto; }
+
+/* Topbar responsive compression before the 1408px workbench floor.
+   Hiding the subtitle and nav keeps status pills + Current Subtask visible. */
+@media (max-width: 1740px) {
+  .brand-sub { display: none; }
+}
+@media (max-width: 1620px) {
+  .topbar-nav { display: none; }
+}
+
+/* ---------- four-column workbench ---------- */
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 19fr) minmax(0, 21fr) minmax(0, 37fr) minmax(0, 23fr);
+  gap: var(--col-gap);
+  padding: 12px;
+  align-items: start;
+  flex: 1;
+  min-width: 0;
+}
+
+.col { display: flex; flex-direction: column; gap: var(--row-gap); min-width: 0; }
+.col { overflow: visible; }
+
+.c-head-row { display: flex; align-items: flex-start; gap: 8px; }
+.c-head-row > :first-child { flex: 1; min-width: 0; }
+.c-head-row > :last-child { margin-top: 34px; }
+
+.c3-grid { display: grid; grid-template-columns: 1fr; gap: var(--row-gap); }
+
+.app-foot {
+  font-size: 14px; color: #7d8cb2; text-align: center;
+  padding: 6px 10px 10px; background: var(--c-canvas);
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex; align-items: center; gap: 7px;
+  padding: 12px 14px 10px; flex-wrap: wrap;
+}
+.panel-icon { color: var(--c-primary); flex-shrink: 0; }
+.panel-title { font-size: var(--fs-title); font-weight: 700; color: var(--c-ink); margin: 0; letter-spacing: -0.1px; }
+.panel-subtitle { font-size: 14px; color: var(--c-text-soft); margin-left: 2px; white-space: normal; }
+.panel-actions { margin-left: auto; flex-shrink: 0; display: flex; gap: 6px; align-items: center; }
+.panel-context { font-size: 16px; color: var(--c-text-soft); margin: 0 11px 6px; }
+.panel-context-inline { font-size: 14px; font-weight: 400; }
+
+.panel-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+.panel-body > *:last-child { margin-bottom: 0; }
+
+.footnote { font-size: 14px; color: var(--c-text-soft); margin: 2px 0 0; line-height: 1.45; }
+.muted { color: var(--c-text-muted); }
+.small { font-size: 14px; }
+.mono { font-family: var(--font-mono); font-size: 14px; }
+.warn-line { color: #b45309; font-size: 15px; margin: 2px 0; }
+
+/* column body heights for stable layout */
+.trace-store-body { }
+.trace-list { max-height: 310px; overflow-y: auto; }
+.recommended-body { }
+.skill-body { }
+.console-body { gap: 8px; }
+.gantt-body { }
+.verify-body { }
+.repairlog-body { }
+.exp-body { }
+.state-body { }
+.workflow-body { gap: 5px; }
+
+/* ---------- responsive: below min width, horizontal scroll keeps columns ---------- */
+
+
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

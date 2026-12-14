@@ -1,0 +1,30 @@
+.library-panel .live-guidance-body { display: block; overflow: auto; padding: 16px; }
+.live-guidance-body h3 { font-size: 14px; margin: 0 0 10px; line-height: 1.5; }
+.live-guidance-body p, .live-guidance-body li { font-size: 13px; line-height: 1.65; }
+.live-guidance-body code, .live-guidance-body dd { overflow-wrap: anywhere; }
+.live-guidance-body details { margin: 14px 0; font-size: 12px; }
+.live-guidance-body summary { cursor: pointer; color: var(--c-primary); }
+.live-guidance-body pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: 10px; background: #f4f7fc; border-radius: 6px; }
+.live-step-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.live-step-picker [aria-pressed="true"] { background: var(--c-primary); color: #fff; }
+.live-source-card { padding: 14px; border: 1px solid var(--c-border); border-radius: 8px; margin: 12px 0; background: #fbfcff; }
+.live-source-card strong { font-size: 14px; }
+.live-source-card dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 1.5; }
+.live-source-card dt { color: var(--c-text-soft); }
+.live-source-card dd { margin: 0; }
+.live-lesson-objective { padding: 14px; border-left: 3px solid var(--c-primary); background: #f3f7ff; }
+.live-lesson-section { margin: 20px 0; }
+.live-lesson-section ol { padding-left: 24px; margin: 8px 0; }
+.live-lesson-section li { padding: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.live-guidance-dialog { width: min(800px, calc(100vw - 32px)); max-width: none; max-height: 90dvh; margin: auto; padding: 0; border: 0; border-radius: 8px; background: var(--c-panel); color: var(--c-text); box-shadow: 0 16px 48px rgba(15, 30, 70, .2); overflow: hidden; }
+.live-guidance-dialog::backdrop { background: rgba(15, 30, 70, .3); }
+.live-guidance-dialog > .panel { height: auto; max-height: 90dvh; min-height: 0; }
+.live-guidance-dialog .panel-head { flex-shrink: 0; }
+.live-guidance-dialog > .panel > .live-guidance-body { flex: 1 1 auto; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.console-config .trace-guidance-toggle { display: flex; flex-direction: row; align-items: center; gap: 6px; font-size: 12px; }
+.console-config .trace-guidance-toggle input { accent-color: var(--c-primary); }
+.console-config.live-console-config { flex-wrap: wrap; align-items: center; }
+.console-config.live-console-config > .footnote { flex: 1 1 100%; margin: 0; }
+.console-config .console-model-row { display: flex; align-items: flex-end; gap: 8px; flex: 1 1 100%; min-width: 0; }
+.console-config .console-model-row > .icon-btn { flex: 0 0 28px; margin-bottom: 2px; }
+.console-config.live-console-config > .trace-guidance-toggle { flex: 1 1 100%; order: 3; }
