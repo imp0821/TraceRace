@@ -10,9 +10,7 @@ You can inspect why each step passed or failed, compare runs on a shared timelin
 
 ## Demo
 
-<video controls playsinline preload="none" width="100%" poster="./movie/demo-preview.png" src="./movie/demo.mp4" aria-label="TraceRace demonstration">
-  <a href="./movie/demo.mp4"><img src="./movie/demo-preview.png" alt="Watch the TraceRace demonstration" width="100%"></a>
-</video>
+https://github.com/user-attachments/assets/7a1f861d-2fef-4246-a8e2-744670d0ffff
 
 ## Installation
 
