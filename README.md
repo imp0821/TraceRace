@@ -2,6 +2,8 @@
 
 *Harnessing Teacher Trajectories for Speculative Small LLM Agents via State Graphs*
 
+**Project Page:** <https://tracerace.github.io/>
+
 TraceRace helps small language model agents reuse the experience of larger models, called *teachers*. It organizes the teachers’ past actions into a **state transition graph**. At each step, TraceRace can combine fragments from several teachers, ranking them by relevance and by how useful they were in earlier runs.
 
 During **speculative execution**, the agent starts a step while TraceRace replays the selected read operations on current data. TraceRace uses the results as a **reference view** to catch silent errors, such as missed records, without a known answer. If validation fails, it rolls back only that step and retries it without fetching the data again.
